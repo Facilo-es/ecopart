@@ -1,5 +1,7 @@
 # Ecopart – Éco-participation pour WooCommerce
 
+**Plus d'infos :** https://facilo.es/proyectos/ecopart/
+
 **Ce que c'est :** une extension WooCommerce gratuite qui affiche « dont X € d'éco-participation » sous le prix, dans le panier, au paiement, dans l'e-mail et sur la commande.
 
 **Pour qui :** les boutiques WooCommerce qui vendent en France des appareils électriques et électroniques (DEEE) ou des meubles (DEA).
