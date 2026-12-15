@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       Ecopart – Éco-participation for WooCommerce
- * Plugin URI:        https://wordpress.org/plugins/ecopart/
+ * Plugin Name:       Facilo Ecopart for WooCommerce
+ * Plugin URI:        https://wordpress.org/plugins/facilo-ecopart/
  * Description:       Show the French éco-participation (DEEE, furniture) under prices, in the cart and on orders. Coupons never reduce it.
  * Version:           1.0.0
  * Requires at least: 6.5
@@ -11,7 +11,7 @@
  * Author URI:        https://facilo.es
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       ecopart
+ * Text Domain:       facilo-ecopart
  * WC requires at least: 9.0
  * WC tested up to:   11.2
  *

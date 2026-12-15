@@ -2,46 +2,46 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ecopart – Éco-participation for WooCommerce 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ecopart\n"
+"Project-Id-Version: Facilo Ecopart for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/facilo-ecopart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-15T17:20:32+00:00\n"
+"POT-Creation-Date: 2026-12-06T21:59:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: ecopart\n"
+"X-Domain: facilo-ecopart\n"
 
 #. Plugin Name of the plugin
-#: ecopart.php
-msgid "Ecopart – Éco-participation for WooCommerce"
+#: facilo-ecopart.php
+msgid "Facilo Ecopart for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: ecopart.php
-msgid "https://wordpress.org/plugins/ecopart/"
+#: facilo-ecopart.php
+msgid "https://wordpress.org/plugins/facilo-ecopart/"
 msgstr ""
 
 #. Description of the plugin
-#: ecopart.php
+#: facilo-ecopart.php
 msgid "Show the French éco-participation (DEEE, furniture) under prices, in the cart and on orders. Coupons never reduce it."
 msgstr ""
 
 #. Author of the plugin
-#: ecopart.php
+#: facilo-ecopart.php
 msgid "Facilo"
 msgstr ""
 
 #. Author URI of the plugin
-#: ecopart.php
+#: facilo-ecopart.php
 msgid "https://facilo.es"
 msgstr ""
 
 #: includes/class-ecopart-admin.php:40
 #: includes/class-ecopart-admin.php:41
-#: includes/class-ecopart-admin.php:326
+#: includes/class-ecopart-admin.php:329
 #: includes/class-ecopart-product-fields.php:39
 msgid "Éco-participation"
 msgstr ""
@@ -66,435 +66,435 @@ msgstr ""
 msgid "= %1$s HT at %2$s %%"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:181
+#: includes/class-ecopart-admin.php:184
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:271
+#: includes/class-ecopart-admin.php:274
 msgid "Éco-participation sections"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:283
+#: includes/class-ecopart-admin.php:286
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:305
+#: includes/class-ecopart-admin.php:308
 msgid "Overview"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:306
+#: includes/class-ecopart-admin.php:309
 msgid "Display"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:307
+#: includes/class-ecopart-admin.php:310
 msgid "Help"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:308
+#: includes/class-ecopart-admin.php:311
 msgid "Pro"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:328
+#: includes/class-ecopart-admin.php:331
 msgid "What you sell"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:328
+#: includes/class-ecopart-admin.php:331
 msgid "How it looks"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:328
-#: includes/class-ecopart-admin.php:693
+#: includes/class-ecopart-admin.php:331
+#: includes/class-ecopart-admin.php:696
 msgid "Where it shows"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:329
+#: includes/class-ecopart-admin.php:332
 msgid "Setup steps"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:395
+#: includes/class-ecopart-admin.php:398
 msgid "Size"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:397
+#: includes/class-ecopart-admin.php:400
 msgid "Small"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:398
+#: includes/class-ecopart-admin.php:401
 msgid "Normal"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:411
+#: includes/class-ecopart-admin.php:414
 msgid "Label style"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:451
+#: includes/class-ecopart-admin.php:454
 msgid "Electrical and electronic equipment"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:451
+#: includes/class-ecopart-admin.php:454
 msgid "Appliances, electronics, lighting, tools"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:452
+#: includes/class-ecopart-admin.php:455
 msgid "Furniture, bedding and decoration textiles"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:452
+#: includes/class-ecopart-admin.php:455
 msgid "Chairs, tables, mattresses, curtains"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:453
+#: includes/class-ecopart-admin.php:456
 msgid "Other products with an eco fee"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:453
+#: includes/class-ecopart-admin.php:456
 msgid "Any other product your supplier bills a fee on"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:459
+#: includes/class-ecopart-admin.php:462
 msgid "What do you sell?"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:460
+#: includes/class-ecopart-admin.php:463
 msgid "New products get this fee type. You can change it on any product."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:470
-#: includes/class-ecopart-admin.php:489
+#: includes/class-ecopart-admin.php:473
+#: includes/class-ecopart-admin.php:492
 msgid "Continue"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:477
+#: includes/class-ecopart-admin.php:480
 msgid "How should it look?"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:478
+#: includes/class-ecopart-admin.php:481
 msgid "Your shoppers see the fee right under the price, in the cart and on the invoice."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:484
-#: includes/class-ecopart-admin.php:684
+#: includes/class-ecopart-admin.php:487
+#: includes/class-ecopart-admin.php:687
 msgid "Show a ? link that explains the fee"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:488
-#: includes/class-ecopart-admin.php:503
+#: includes/class-ecopart-admin.php:491
+#: includes/class-ecopart-admin.php:506
 msgid "Back"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:496
+#: includes/class-ecopart-admin.php:499
 msgid "Where should it show?"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:497
+#: includes/class-ecopart-admin.php:500
 msgid "Enter product prices that already include the éco-participation, as in shops."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:504
-#: includes/class-ecopart-admin.php:646
+#: includes/class-ecopart-admin.php:507
+#: includes/class-ecopart-admin.php:649
 msgid "Add my first amount"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:505
+#: includes/class-ecopart-admin.php:508
 msgid "Importing a supplier file? See Pro"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:508
+#: includes/class-ecopart-admin.php:511
 msgid "Skip setup and keep these settings"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:520
-#: includes/class-ecopart-admin.php:549
+#: includes/class-ecopart-admin.php:523
+#: includes/class-ecopart-admin.php:552
 msgid "Product page"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:521
+#: includes/class-ecopart-admin.php:524
 msgid "Shop and category pages"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:522
+#: includes/class-ecopart-admin.php:525
 msgid "Cart and checkout"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:523
+#: includes/class-ecopart-admin.php:526
 msgid "Orders, emails and invoices"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:523
-#: includes/class-ecopart-admin.php:585
+#: includes/class-ecopart-admin.php:526
+#: includes/class-ecopart-admin.php:588
 msgid "Always on, so every order keeps its record"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:547
+#: includes/class-ecopart-admin.php:550
 msgid "Preview with a sample order"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:549
-#: includes/class-ecopart-admin.php:564
+#: includes/class-ecopart-admin.php:552
+#: includes/class-ecopart-admin.php:567
 msgid "Hidden"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:555
+#: includes/class-ecopart-admin.php:558
 msgid "Sample product"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:556
-#: includes/class-ecopart-admin.php:569
+#: includes/class-ecopart-admin.php:559
+#: includes/class-ecopart-admin.php:572
 msgid "Armchair"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:558
+#: includes/class-ecopart-admin.php:561
 msgid "Add to cart"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:564
+#: includes/class-ecopart-admin.php:567
 msgid "Cart on a phone"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:566
+#: includes/class-ecopart-admin.php:569
 msgid "Cart"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:574
+#: includes/class-ecopart-admin.php:577
 msgid "Lamp"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:578
+#: includes/class-ecopart-admin.php:581
 msgid "Coupon: BIENVENUE10"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:580
+#: includes/class-ecopart-admin.php:583
 msgid "Total"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:585
+#: includes/class-ecopart-admin.php:588
 msgid "Order email and invoice"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:587
+#: includes/class-ecopart-admin.php:590
 msgid "Thank you for your order"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:589
+#: includes/class-ecopart-admin.php:592
 msgid "Armchair × 1"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:591
+#: includes/class-ecopart-admin.php:594
 msgid "Lamp × 2"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:619
+#: includes/class-ecopart-admin.php:622
 msgid "product with a fee"
 msgid_plural "products with a fee"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-ecopart-admin.php:623
-#: includes/class-ecopart-admin.php:630
+#: includes/class-ecopart-admin.php:626
+#: includes/class-ecopart-admin.php:633
 msgid "Show them"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:626
+#: includes/class-ecopart-admin.php:629
 msgid "product without a fee"
 msgid_plural "products without a fee"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-ecopart-admin.php:633
+#: includes/class-ecopart-admin.php:636
 msgid "fee type in use"
 msgid_plural "fee types in use"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-ecopart-admin.php:645
+#: includes/class-ecopart-admin.php:648
 msgid "No amounts yet. Open a product and fill in Éco-participation, or import your supplier's file with Pro."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:646
+#: includes/class-ecopart-admin.php:649
 msgid "See Pro"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:650
+#: includes/class-ecopart-admin.php:653
 msgid "What your shoppers see"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:651
+#: includes/class-ecopart-admin.php:654
 msgid "Edit display"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:664
+#: includes/class-ecopart-admin.php:667
 msgid "Under the price, first style"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:665
+#: includes/class-ecopart-admin.php:668
 msgid "Under the price, second style"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:666
+#: includes/class-ecopart-admin.php:669
 msgid "Cart item, quantity 1"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:667
+#: includes/class-ecopart-admin.php:670
 msgid "Cart item, quantity over 1"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:668
+#: includes/class-ecopart-admin.php:671
 msgid "Order line (emails, invoices)"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:669
+#: includes/class-ecopart-admin.php:672
 msgid "Coupon note"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:670
+#: includes/class-ecopart-admin.php:673
 msgid "\"?\" link label"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:671
+#: includes/class-ecopart-admin.php:674
 msgid "Explanation text"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:672
+#: includes/class-ecopart-admin.php:675
 msgid "Explanation link text"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:679
+#: includes/class-ecopart-admin.php:682
 msgid "Look"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:688
+#: includes/class-ecopart-admin.php:691
 msgid "Link in the explanation (optional)"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:697
+#: includes/class-ecopart-admin.php:700
 msgid "Amounts and coupons"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:699
+#: includes/class-ecopart-admin.php:702
 msgid "Amounts are entered"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:700
+#: includes/class-ecopart-admin.php:703
 msgid "Without VAT (HT)"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:701
+#: includes/class-ecopart-admin.php:704
 msgid "With VAT (TTC)"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:703
+#: includes/class-ecopart-admin.php:706
 msgid "Barèmes are HT. Enter HT and the plugin adds VAT at the product's rate."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:705
+#: includes/class-ecopart-admin.php:708
 msgid "Fee type for new products"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:713
+#: includes/class-ecopart-admin.php:716
 msgid "Coupons never reduce the éco-participation"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:713
+#: includes/class-ecopart-admin.php:716
 msgid "On by default. The cart shows a short note when a coupon touches an item with a fee."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:717
+#: includes/class-ecopart-admin.php:720
 msgid "Shopper texts"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:718
+#: includes/class-ecopart-admin.php:721
 msgid "These are in French whatever your admin language. {fee}, {qty} and {total} are filled in for you. Empty a box to go back to the default."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:731
+#: includes/class-ecopart-admin.php:734
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:733
+#: includes/class-ecopart-admin.php:736
 msgid "Remove all data on uninstall"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:733
+#: includes/class-ecopart-admin.php:736
 msgid "Off by default: product amounts and the records on past orders stay, because orders are accounting records."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:737
+#: includes/class-ecopart-admin.php:740
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:738
+#: includes/class-ecopart-admin.php:741
 msgid "Run the setup again"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:760
+#: includes/class-ecopart-admin.php:763
 msgid "What the plugin does"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:761
+#: includes/class-ecopart-admin.php:764
 msgid "It shows the amounts you enter: under the price, in the cart and checkout, and on orders, emails and invoices. It doesn't decide the amounts. Enter product prices that already include the éco-participation, as in shops."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:764
+#: includes/class-ecopart-admin.php:767
 msgid "Where amounts come from"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:765
+#: includes/class-ecopart-admin.php:768
 msgid "Your supplier's invoice or file shows the amount for each product. If you import products yourself, use your éco-organisme's barème:"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:773
+#: includes/class-ecopart-admin.php:776
 msgid "HT or TTC"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:774
+#: includes/class-ecopart-admin.php:777
 msgid "Barèmes are HT. Enter HT and the plugin adds VAT at the product's rate. If you prefer to enter amounts with VAT, change it in Display."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:777
+#: includes/class-ecopart-admin.php:780
 msgid "Coupons"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:778
+#: includes/class-ecopart-admin.php:781
 msgid "The éco-participation is passed on in full, so a discount can't reduce it. With this setting on, coupons only reduce the rest of the price, and the cart says so in one short line."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:781
+#: includes/class-ecopart-admin.php:784
 msgid "What this plugin isn't"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:782
+#: includes/class-ecopart-admin.php:785
 msgid "Ecopart is a display tool, not legal advice. Check the rules for your products with your éco-organisme or adviser."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:793
+#: includes/class-ecopart-admin.php:796
 msgid "Import your supplier's file and every matching product updates, with an undo button."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:794
+#: includes/class-ecopart-admin.php:797
 msgid "Set amounts by category or weight, once."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:795
+#: includes/class-ecopart-admin.php:798
 msgid "Show the total éco-participation on invoices and emails."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:796
+#: includes/class-ecopart-admin.php:799
 msgid "Offer free take-back at checkout."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:797
+#: includes/class-ecopart-admin.php:800
 msgid "See what you sold by fee type."
 msgstr ""
 
-#: includes/class-ecopart-admin.php:801
+#: includes/class-ecopart-admin.php:804
 msgid "Update hundreds of amounts in a minute"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:807
+#: includes/class-ecopart-admin.php:810
 msgid "EUR 49 a year for one store · EUR 129 a year for up to 10 stores"
 msgstr ""
 
-#: includes/class-ecopart-admin.php:808
+#: includes/class-ecopart-admin.php:811
 msgid "Get Pro"
 msgstr ""
 

@@ -36,9 +36,9 @@ class Ecopart_Product_Fields {
 	private static function amount_label() {
 		$s = Ecopart_Fee::settings();
 		if ( ! wc_tax_enabled() ) {
-			return __( 'Éco-participation', 'ecopart' );
+			return __( 'Éco-participation', 'facilo-ecopart' );
 		}
-		return 'ttc' === $s['entry_mode'] ? __( 'Éco-participation (TTC)', 'ecopart' ) : __( 'Éco-participation (HT)', 'ecopart' );
+		return 'ttc' === $s['entry_mode'] ? __( 'Éco-participation (TTC)', 'facilo-ecopart' ) : __( 'Éco-participation (HT)', 'facilo-ecopart' );
 	}
 
 	/**
@@ -72,7 +72,7 @@ class Ecopart_Product_Fields {
 			return '';
 		}
 		if ( null === $rate ) {
-			return __( "VAT is added at this product's own rate", 'ecopart' );
+			return __( "VAT is added at this product's own rate", 'facilo-ecopart' );
 		}
 		if ( '' === $amount ) {
 			return '';
@@ -81,7 +81,7 @@ class Ecopart_Product_Fields {
 		$a   = (float) $amount;
 		$out = 'ttc' === $s['entry_mode'] ? $a / ( 1 + $rate / 100 ) : $a * ( 1 + $rate / 100 );
 		/* translators: 1: amount, 2: tax rate. */
-		$tpl = 'ttc' === $s['entry_mode'] ? __( '= %1$s HT at %2$s %%', 'ecopart' ) : __( '= %1$s TTC at %2$s %%', 'ecopart' );
+		$tpl = 'ttc' === $s['entry_mode'] ? __( '= %1$s HT at %2$s %%', 'facilo-ecopart' ) : __( '= %1$s TTC at %2$s %%', 'facilo-ecopart' );
 		return sprintf( $tpl, wp_strip_all_tags( wc_price( $out ) ), wc_format_localized_decimal( (string) $rate ) );
 	}
 
@@ -97,7 +97,7 @@ class Ecopart_Product_Fields {
 		$amount = (string) $product->get_meta( '_ecopart_amount', true );
 		$rate   = self::hint_rate( $product );
 		$s      = Ecopart_Fee::settings();
-		$hint   = $is_var && '' === $amount ? __( "Leave empty to use the main product's amount", 'ecopart' ) : self::hint_text( $product, $amount );
+		$hint   = $is_var && '' === $amount ? __( "Leave empty to use the main product's amount", 'facilo-ecopart' ) : self::hint_text( $product, $amount );
 		$price  = (float) ( $product->get_sale_price() ? $product->get_sale_price() : $product->get_regular_price() );
 		$warn   = '' !== $amount && $price > 0 && $price < self::comparable( $product, (float) $amount );
 		?>
@@ -109,7 +109,7 @@ class Ecopart_Product_Fields {
 				data-var="<?php echo $is_var ? '1' : '0'; ?>"
 				data-price="<?php echo esc_attr( (string) $price ); ?>" />
 			<span class="description ecopart-hint"><?php echo esc_html( $hint ); ?></span>
-			<span class="ecopart-warn" <?php echo $warn ? '' : 'hidden'; ?>><?php esc_html_e( "The price is lower than the éco-participation. The fee is included in the price, so check this product's price.", 'ecopart' ); ?></span>
+			<span class="ecopart-warn" <?php echo $warn ? '' : 'hidden'; ?>><?php esc_html_e( "The price is lower than the éco-participation. The fee is included in the price, so check this product's price.", 'facilo-ecopart' ); ?></span>
 		</p>
 		<?php
 	}
@@ -142,7 +142,7 @@ class Ecopart_Product_Fields {
 		woocommerce_wp_select(
 			array(
 				'id'      => 'ecopart_type',
-				'label'   => __( 'Fee type', 'ecopart' ),
+				'label'   => __( 'Fee type', 'facilo-ecopart' ),
 				'options' => Ecopart_Fee::types(),
 				'value'   => $type ? $type : $s['default_type'],
 			)
@@ -150,9 +150,9 @@ class Ecopart_Product_Fields {
 		woocommerce_wp_text_input(
 			array(
 				'id'                => 'ecopart_ref',
-				'label'             => __( 'Reference (optional)', 'ecopart' ),
+				'label'             => __( 'Reference (optional)', 'facilo-ecopart' ),
 				'value'             => (string) $product_object->get_meta( '_ecopart_ref', true ),
-				'description'       => __( "Your supplier's or éco-organisme's product code, for your records", 'ecopart' ),
+				'description'       => __( "Your supplier's or éco-organisme's product code, for your records", 'facilo-ecopart' ),
 				'custom_attributes' => array( 'maxlength' => 64 ),
 			)
 		);
@@ -225,14 +225,14 @@ class Ecopart_Product_Fields {
 			return;
 		}
 		$type  = (string) $v->get_meta( '_ecopart_type', true );
-		$types = array( '' => __( 'Same as main product', 'ecopart' ) ) + Ecopart_Fee::types();
+		$types = array( '' => __( 'Same as main product', 'facilo-ecopart' ) ) + Ecopart_Fee::types();
 		echo '<div class="ecopart-var-fields">';
 		self::amount_field( $v, 'ecopart_amount[' . (int) $loop . ']', 'ecopart_amount_' . (int) $loop, true );
 		woocommerce_wp_select(
 			array(
 				'id'            => 'ecopart_type_' . (int) $loop,
 				'name'          => 'ecopart_type[' . (int) $loop . ']',
-				'label'         => __( 'Fee type', 'ecopart' ),
+				'label'         => __( 'Fee type', 'facilo-ecopart' ),
 				'options'       => $types,
 				'value'         => $type,
 				'wrapper_class' => 'form-row form-row-last',
@@ -242,7 +242,7 @@ class Ecopart_Product_Fields {
 			array(
 				'id'                => 'ecopart_ref_' . (int) $loop,
 				'name'              => 'ecopart_ref[' . (int) $loop . ']',
-				'label'             => __( 'Reference (optional)', 'ecopart' ),
+				'label'             => __( 'Reference (optional)', 'facilo-ecopart' ),
 				'value'             => (string) $v->get_meta( '_ecopart_ref', true ),
 				'wrapper_class'     => 'form-row form-row-full',
 				'custom_attributes' => array( 'maxlength' => 64 ),
@@ -281,11 +281,11 @@ class Ecopart_Product_Fields {
 		<div class="ecopart-quick">
 			<?php wp_nonce_field( 'ecopart_quick', 'ecopart_quick_nonce' ); ?>
 			<label>
-				<span class="title"><?php esc_html_e( 'Éco-part.', 'ecopart' ); ?></span>
+				<span class="title"><?php esc_html_e( 'Éco-part.', 'facilo-ecopart' ); ?></span>
 				<span class="input-text-wrap"><input type="text" name="ecopart_amount" class="text wc_input_price" value="" placeholder="<?php echo esc_attr( wc_format_localized_price( '0.00' ) ); ?>" /></span>
 			</label>
 			<label>
-				<span class="title"><?php esc_html_e( 'Fee type', 'ecopart' ); ?></span>
+				<span class="title"><?php esc_html_e( 'Fee type', 'facilo-ecopart' ); ?></span>
 				<span class="input-text-wrap"><select name="ecopart_type">
 					<?php foreach ( Ecopart_Fee::types() as $k => $t ) : ?>
 						<option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $t ); ?></option>
@@ -325,11 +325,11 @@ class Ecopart_Product_Fields {
 		foreach ( $cols as $k => $v ) {
 			$out[ $k ] = $v;
 			if ( 'price' === $k ) {
-				$out['ecopart'] = esc_html__( 'Éco-part.', 'ecopart' );
+				$out['ecopart'] = esc_html__( 'Éco-part.', 'facilo-ecopart' );
 			}
 		}
 		if ( ! isset( $out['ecopart'] ) ) {
-			$out['ecopart'] = esc_html__( 'Éco-part.', 'ecopart' );
+			$out['ecopart'] = esc_html__( 'Éco-part.', 'facilo-ecopart' );
 		}
 		return $out;
 	}
@@ -355,14 +355,14 @@ class Ecopart_Product_Fields {
 			echo wp_kses_post( wc_price( $fee['amount'] ) );
 			if ( 'manual' !== $fee['source'] ) {
 				$sources = array(
-					'import'   => __( 'import', 'ecopart' ),
-					'category' => __( 'category', 'ecopart' ),
+					'import'   => __( 'import', 'facilo-ecopart' ),
+					'category' => __( 'category', 'facilo-ecopart' ),
 				);
 				$label   = isset( $sources[ $fee['source'] ] ) ? $sources[ $fee['source'] ] : $fee['source'];
 				echo ' <span class="ecopart-src">' . esc_html( $label ) . '</span>';
 			}
 		} elseif ( $product->is_type( 'variable' ) && self::variations_have_fee( $product ) ) {
-			echo '<span class="ecopart-src">' . esc_html__( 'per variation', 'ecopart' ) . '</span>';
+			echo '<span class="ecopart-src">' . esc_html__( 'per variation', 'facilo-ecopart' ) . '</span>';
 		} else {
 			echo '<span class="na">&ndash;</span>';
 		}

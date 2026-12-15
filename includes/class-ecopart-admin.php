@@ -37,8 +37,8 @@ class Ecopart_Admin {
 	public static function menu() {
 		self::$hook = (string) add_submenu_page(
 			'woocommerce',
-			__( 'Éco-participation', 'ecopart' ),
-			__( 'Éco-participation', 'ecopart' ),
+			__( 'Éco-participation', 'facilo-ecopart' ),
+			__( 'Éco-participation', 'facilo-ecopart' ),
 			'manage_woocommerce',
 			self::SLUG,
 			array( __CLASS__, 'page' )
@@ -52,7 +52,7 @@ class Ecopart_Admin {
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'ecopart' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'facilo-ecopart' ) . '</a>' );
 		return $links;
 	}
 
@@ -92,9 +92,9 @@ class Ecopart_Admin {
 				'format'     => get_woocommerce_price_format(),
 				'symbol'     => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 				/* translators: 1: amount with currency, 2: VAT rate. */
-				'hintIncl'   => __( '= %1$s TTC at %2$s %%', 'ecopart' ),
+				'hintIncl'   => __( '= %1$s TTC at %2$s %%', 'facilo-ecopart' ),
 				/* translators: 1: amount with currency, 2: VAT rate. */
-				'hintExcl'   => __( '= %1$s HT at %2$s %%', 'ecopart' ),
+				'hintExcl'   => __( '= %1$s HT at %2$s %%', 'facilo-ecopart' ),
 				'pricesIncl' => wc_prices_include_tax() ? 1 : 0,
 			)
 		);
@@ -181,7 +181,7 @@ class Ecopart_Admin {
 	 */
 	public static function save() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You are not allowed to change these settings.', 'ecopart' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'facilo-ecopart' ), 403 );
 		}
 		check_admin_referer( 'ecopart_save', 'ecopart_nonce' );
 
@@ -271,7 +271,7 @@ class Ecopart_Admin {
 			echo '</div>';
 			return;
 		}
-		echo '<nav class="nav-tab-wrapper ecopart-tabs" aria-label="' . esc_attr__( 'Éco-participation sections', 'ecopart' ) . '">';
+		echo '<nav class="nav-tab-wrapper ecopart-tabs" aria-label="' . esc_attr__( 'Éco-participation sections', 'facilo-ecopart' ) . '">';
 		foreach ( $tabs as $key => $label ) {
 			printf(
 				'<a href="%1$s" class="nav-tab%2$s"%3$s>%4$s</a>',
@@ -283,7 +283,7 @@ class Ecopart_Admin {
 		}
 		echo '</nav>';
 		if ( $saved ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'ecopart' ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'facilo-ecopart' ) . '</p></div>';
 		}
 		if ( method_exists( __CLASS__, 'tab_' . $tab ) ) {
 			call_user_func( array( __CLASS__, 'tab_' . $tab ), $s );
@@ -305,10 +305,10 @@ class Ecopart_Admin {
 	 */
 	private static function tabs() {
 		$tabs = array(
-			'overview' => __( 'Overview', 'ecopart' ),
-			'display'  => __( 'Display', 'ecopart' ),
-			'help'     => __( 'Help', 'ecopart' ),
-			'pro'      => __( 'Pro', 'ecopart' ),
+			'overview' => __( 'Overview', 'facilo-ecopart' ),
+			'display'  => __( 'Display', 'facilo-ecopart' ),
+			'help'     => __( 'Help', 'facilo-ecopart' ),
+			'pro'      => __( 'Pro', 'facilo-ecopart' ),
 		);
 		/**
 		 * Filter the tabs, so Pro can add its own.
@@ -326,10 +326,10 @@ class Ecopart_Admin {
 	private static function title( $wizard ) {
 		echo '<div class="ecopart-title">';
 		echo '<img class="ecopart-mark" src="' . esc_url( ECOPART_URL . 'assets/img/mark.svg' ) . '" alt="" width="36" height="36" />';
-		echo '<h1>' . esc_html__( 'Éco-participation', 'ecopart' ) . '</h1>';
+		echo '<h1>' . esc_html__( 'Éco-participation', 'facilo-ecopart' ) . '</h1>';
 		if ( $wizard ) {
-			$steps = array( __( 'What you sell', 'ecopart' ), __( 'How it looks', 'ecopart' ), __( 'Where it shows', 'ecopart' ) );
-			echo '<ol class="ecopart-dots" aria-label="' . esc_attr__( 'Setup steps', 'ecopart' ) . '">';
+			$steps = array( __( 'What you sell', 'facilo-ecopart' ), __( 'How it looks', 'facilo-ecopart' ), __( 'Where it shows', 'facilo-ecopart' ) );
+			echo '<ol class="ecopart-dots" aria-label="' . esc_attr__( 'Setup steps', 'facilo-ecopart' ) . '">';
 			foreach ( $steps as $i => $label ) {
 				printf( '<li data-step="%1$d"%2$s>%3$s</li>', (int) $i + 1, 0 === $i ? ' class="cur" aria-current="step"' : '', esc_html( $label ) );
 			}
@@ -395,10 +395,10 @@ class Ecopart_Admin {
 	 * @param array $s Settings.
 	 */
 	private static function size_switch( $s ) {
-		echo '<fieldset class="ecopart-seg"><legend>' . esc_html__( 'Size', 'ecopart' ) . '</legend>';
+		echo '<fieldset class="ecopart-seg"><legend>' . esc_html__( 'Size', 'facilo-ecopart' ) . '</legend>';
 		foreach ( array(
-			'small'  => __( 'Small', 'ecopart' ),
-			'normal' => __( 'Normal', 'ecopart' ),
+			'small'  => __( 'Small', 'facilo-ecopart' ),
+			'normal' => __( 'Normal', 'facilo-ecopart' ),
 		) as $v => $l ) {
 			printf( '<label><input type="radio" name="size" value="%1$s"%2$s /><span>%3$s</span></label>', esc_attr( $v ), checked( $s['size'], $v, false ), esc_html( $l ) );
 		}
@@ -411,7 +411,7 @@ class Ecopart_Admin {
 	 * @param array $s Settings.
 	 */
 	private static function style_cards( $s ) {
-		echo '<div class="ecopart-cards" role="radiogroup" aria-label="' . esc_attr__( 'Label style', 'ecopart' ) . '">';
+		echo '<div class="ecopart-cards" role="radiogroup" aria-label="' . esc_attr__( 'Label style', 'facilo-ecopart' ) . '">';
 		foreach ( array( 1, 2 ) as $n ) {
 			$inner = '<span class="ecopart-p">' . wp_kses_post( wc_price( 129 ) ) . '</span>'
 				. '<span class="ecopart-sample">' . self::sample( 'line' . $n, 2.2 ) . '</span>';
@@ -451,16 +451,16 @@ class Ecopart_Admin {
 	private static function wizard( $s ) {
 		self::form_open( 'wizard' );
 		$types = array(
-			'eee'       => array( __( 'Electrical and electronic equipment', 'ecopart' ), __( 'Appliances, electronics, lighting, tools', 'ecopart' ) ),
-			'furniture' => array( __( 'Furniture, bedding and decoration textiles', 'ecopart' ), __( 'Chairs, tables, mattresses, curtains', 'ecopart' ) ),
-			'other'     => array( __( 'Other products with an eco fee', 'ecopart' ), __( 'Any other product your supplier bills a fee on', 'ecopart' ) ),
+			'eee'       => array( __( 'Electrical and electronic equipment', 'facilo-ecopart' ), __( 'Appliances, electronics, lighting, tools', 'facilo-ecopart' ) ),
+			'furniture' => array( __( 'Furniture, bedding and decoration textiles', 'facilo-ecopart' ), __( 'Chairs, tables, mattresses, curtains', 'facilo-ecopart' ) ),
+			'other'     => array( __( 'Other products with an eco fee', 'facilo-ecopart' ), __( 'Any other product your supplier bills a fee on', 'facilo-ecopart' ) ),
 		);
 		?>
 		<section class="ecopart-ctl ecopart-step" data-step="1" aria-labelledby="ecopart-q1">
 			<div class="ecopart-q">
 				<span class="ecopart-n">1/3</span>
-				<h2 id="ecopart-q1"><?php esc_html_e( 'What do you sell?', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'New products get this fee type. You can change it on any product.', 'ecopart' ); ?></p>
+				<h2 id="ecopart-q1"><?php esc_html_e( 'What do you sell?', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'New products get this fee type. You can change it on any product.', 'facilo-ecopart' ); ?></p>
 			</div>
 			<div class="ecopart-cards is-three" role="radiogroup" aria-labelledby="ecopart-q1">
 				<?php
@@ -470,45 +470,45 @@ class Ecopart_Admin {
 				?>
 			</div>
 			<div class="ecopart-go">
-				<button type="button" class="button button-primary ecopart-next"><?php esc_html_e( 'Continue', 'ecopart' ); ?></button>
+				<button type="button" class="button button-primary ecopart-next"><?php esc_html_e( 'Continue', 'facilo-ecopart' ); ?></button>
 			</div>
 		</section>
 
 		<section class="ecopart-ctl ecopart-step" data-step="2" aria-labelledby="ecopart-q2">
 			<div class="ecopart-q">
 				<span class="ecopart-n">2/3</span>
-				<h2 id="ecopart-q2"><?php esc_html_e( 'How should it look?', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'Your shoppers see the fee right under the price, in the cart and on the invoice.', 'ecopart' ); ?></p>
+				<h2 id="ecopart-q2"><?php esc_html_e( 'How should it look?', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'Your shoppers see the fee right under the price, in the cart and on the invoice.', 'facilo-ecopart' ); ?></p>
 			</div>
 			<?php self::style_cards( $s ); ?>
 			<div class="ecopart-opts">
 				<?php
 				self::size_switch( $s );
-				self::toggle( 'why', ! empty( $s['why'] ), __( 'Show a ? link that explains the fee', 'ecopart' ) );
+				self::toggle( 'why', ! empty( $s['why'] ), __( 'Show a ? link that explains the fee', 'facilo-ecopart' ) );
 				?>
 			</div>
 			<div class="ecopart-go">
-				<button type="button" class="button ecopart-back"><?php esc_html_e( 'Back', 'ecopart' ); ?></button>
-				<button type="button" class="button button-primary ecopart-next"><?php esc_html_e( 'Continue', 'ecopart' ); ?></button>
+				<button type="button" class="button ecopart-back"><?php esc_html_e( 'Back', 'facilo-ecopart' ); ?></button>
+				<button type="button" class="button button-primary ecopart-next"><?php esc_html_e( 'Continue', 'facilo-ecopart' ); ?></button>
 			</div>
 		</section>
 
 		<section class="ecopart-ctl ecopart-step" data-step="3" aria-labelledby="ecopart-q3">
 			<div class="ecopart-q">
 				<span class="ecopart-n">3/3</span>
-				<h2 id="ecopart-q3"><?php esc_html_e( 'Where should it show?', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'Enter product prices that already include the éco-participation, as in shops.', 'ecopart' ); ?></p>
+				<h2 id="ecopart-q3"><?php esc_html_e( 'Where should it show?', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'Enter product prices that already include the éco-participation, as in shops.', 'facilo-ecopart' ); ?></p>
 			</div>
 			<div class="ecopart-opts is-list">
 				<?php self::locations( $s ); ?>
 			</div>
 			<div class="ecopart-go">
-				<button type="button" class="button ecopart-back"><?php esc_html_e( 'Back', 'ecopart' ); ?></button>
-				<button type="submit" name="go" value="products" class="button button-primary"><?php esc_html_e( 'Add my first amount', 'ecopart' ); ?></button>
-				<button type="submit" name="go" value="pro" class="button-link ecopart-prolink"><?php esc_html_e( 'Importing a supplier file? See Pro', 'ecopart' ); ?></button>
+				<button type="button" class="button ecopart-back"><?php esc_html_e( 'Back', 'facilo-ecopart' ); ?></button>
+				<button type="submit" name="go" value="products" class="button button-primary"><?php esc_html_e( 'Add my first amount', 'facilo-ecopart' ); ?></button>
+				<button type="submit" name="go" value="pro" class="button-link ecopart-prolink"><?php esc_html_e( 'Importing a supplier file? See Pro', 'facilo-ecopart' ); ?></button>
 			</div>
 		</section>
-		<p class="ecopart-skip"><button type="submit" name="go" value="" class="button-link"><?php esc_html_e( 'Skip setup and keep these settings', 'ecopart' ); ?></button></p>
+		<p class="ecopart-skip"><button type="submit" name="go" value="" class="button-link"><?php esc_html_e( 'Skip setup and keep these settings', 'facilo-ecopart' ); ?></button></p>
 		</form>
 		<?php
 		self::preview( $s );
@@ -520,10 +520,10 @@ class Ecopart_Admin {
 	 * @param array $s Settings.
 	 */
 	private static function locations( $s ) {
-		self::toggle( 'loc_product', ! empty( $s['loc_product'] ), __( 'Product page', 'ecopart' ) );
-		self::toggle( 'loc_shop', ! empty( $s['loc_shop'] ), __( 'Shop and category pages', 'ecopart' ) );
-		self::toggle( 'loc_cart', ! empty( $s['loc_cart'] ), __( 'Cart and checkout', 'ecopart' ) );
-		self::toggle( 'loc_order', true, __( 'Orders, emails and invoices', 'ecopart' ), __( 'Always on, so every order keeps its record', 'ecopart' ), true );
+		self::toggle( 'loc_product', ! empty( $s['loc_product'] ), __( 'Product page', 'facilo-ecopart' ) );
+		self::toggle( 'loc_shop', ! empty( $s['loc_shop'] ), __( 'Shop and category pages', 'facilo-ecopart' ) );
+		self::toggle( 'loc_cart', ! empty( $s['loc_cart'] ), __( 'Cart and checkout', 'facilo-ecopart' ) );
+		self::toggle( 'loc_order', true, __( 'Orders, emails and invoices', 'facilo-ecopart' ), __( 'Always on, so every order keeps its record', 'facilo-ecopart' ), true );
 	}
 
 	/**
@@ -547,51 +547,51 @@ class Ecopart_Admin {
 		$cp    = wc_price( -18.6 );
 		$total = wc_price( 170.2 );
 		?>
-		<div class="ecopart-stage<?php echo esc_attr( $size . ( $extra ? ' ' . $extra : '' ) ); ?>" aria-label="<?php esc_attr_e( 'Preview with a sample order', 'ecopart' ); ?>" role="group">
+		<div class="ecopart-stage<?php echo esc_attr( $size . ( $extra ? ' ' . $extra : '' ) ); ?>" aria-label="<?php esc_attr_e( 'Preview with a sample order', 'facilo-ecopart' ); ?>" role="group">
 			<figure class="ecopart-pane ecopart-web" data-loc="product"<?php echo $s['loc_product'] ? '' : ' data-off="1"'; ?>>
-				<figcaption><?php esc_html_e( 'Product page', 'ecopart' ); ?><em class="ecopart-offnote"><?php esc_html_e( 'Hidden', 'ecopart' ); ?></em></figcaption>
+				<figcaption><?php esc_html_e( 'Product page', 'facilo-ecopart' ); ?><em class="ecopart-offnote"><?php esc_html_e( 'Hidden', 'facilo-ecopart' ); ?></em></figcaption>
 				<div class="ecopart-browser">
 					<div class="ecopart-chrome" aria-hidden="true"><i></i><i></i><i></i><span><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></span></div>
 					<div class="ecopart-pdp">
 						<div class="ecopart-img"><img src="<?php echo esc_url( $img . 'chair.svg' ); ?>" alt="" /></div>
 						<div class="ecopart-pi">
-							<p class="ecopart-crumb"><?php esc_html_e( 'Sample product', 'ecopart' ); ?></p>
-							<h3><?php esc_html_e( 'Armchair', 'ecopart' ); ?></h3>
+							<p class="ecopart-crumb"><?php esc_html_e( 'Sample product', 'facilo-ecopart' ); ?></p>
+							<h3><?php esc_html_e( 'Armchair', 'facilo-ecopart' ); ?></h3>
 							<p class="ecopart-price"><?php echo wp_kses_post( $chair ); ?><span class="ecopart-line"><?php echo $line( 2.2 ) . $why; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?></span></p>
-							<div class="ecopart-buy" aria-hidden="true"><span class="ecopart-qty">1</span><span class="ecopart-add"><?php esc_html_e( 'Add to cart', 'ecopart' ); ?></span></div>
+							<div class="ecopart-buy" aria-hidden="true"><span class="ecopart-qty">1</span><span class="ecopart-add"><?php esc_html_e( 'Add to cart', 'facilo-ecopart' ); ?></span></div>
 						</div>
 					</div>
 				</div>
 			</figure>
 			<figure class="ecopart-pane" data-loc="cart"<?php echo $s['loc_cart'] ? '' : ' data-off="1"'; ?>>
-				<figcaption><?php esc_html_e( 'Cart on a phone', 'ecopart' ); ?><em class="ecopart-offnote"><?php esc_html_e( 'Hidden', 'ecopart' ); ?></em></figcaption>
+				<figcaption><?php esc_html_e( 'Cart on a phone', 'facilo-ecopart' ); ?><em class="ecopart-offnote"><?php esc_html_e( 'Hidden', 'facilo-ecopart' ); ?></em></figcaption>
 				<div class="ecopart-phone"><div class="ecopart-scr">
-					<p class="ecopart-ph"><?php esc_html_e( 'Cart', 'ecopart' ); ?></p>
+					<p class="ecopart-ph"><?php esc_html_e( 'Cart', 'facilo-ecopart' ); ?></p>
 					<div class="ecopart-it">
 						<img class="ecopart-th" src="<?php echo esc_url( $img . 'chair.svg' ); ?>" alt="" />
-						<div class="ecopart-tx"><b><?php esc_html_e( 'Armchair', 'ecopart' ); ?></b><span class="ecopart-item"><?php echo self::sample( 'cart1', 2.2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in fill(). ?></span></div>
+						<div class="ecopart-tx"><b><?php esc_html_e( 'Armchair', 'facilo-ecopart' ); ?></b><span class="ecopart-item"><?php echo self::sample( 'cart1', 2.2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in fill(). ?></span></div>
 						<span class="ecopart-pr"><?php echo wp_kses_post( $chair ); ?></span>
 					</div>
 					<div class="ecopart-it">
 						<img class="ecopart-th" src="<?php echo esc_url( $img . 'lamp.svg' ); ?>" alt="" />
-						<div class="ecopart-tx"><b><?php esc_html_e( 'Lamp', 'ecopart' ); ?> &times; 2</b><span class="ecopart-item"><?php echo self::sample( 'cartn', 0.3, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in fill(). ?></span></div>
+						<div class="ecopart-tx"><b><?php esc_html_e( 'Lamp', 'facilo-ecopart' ); ?> &times; 2</b><span class="ecopart-item"><?php echo self::sample( 'cartn', 0.3, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in fill(). ?></span></div>
 						<span class="ecopart-pr"><?php echo wp_kses_post( $lamp ); ?></span>
 					</div>
 					<div class="ecopart-tot">
-						<p class="ecopart-cp"><span><?php esc_html_e( 'Coupon: BIENVENUE10', 'ecopart' ); ?></span><span><?php echo wp_kses_post( $cp ); ?></span></p>
+						<p class="ecopart-cp"><span><?php esc_html_e( 'Coupon: BIENVENUE10', 'facilo-ecopart' ); ?></span><span><?php echo wp_kses_post( $cp ); ?></span></p>
 						<span class="ecopart-note"><?php echo esc_html( Ecopart_Fee::label( 'coupon_note' ) ); ?></span>
-						<p class="ecopart-big"><span><?php esc_html_e( 'Total', 'ecopart' ); ?></span><span><?php echo wp_kses_post( $total ); ?></span></p>
+						<p class="ecopart-big"><span><?php esc_html_e( 'Total', 'facilo-ecopart' ); ?></span><span><?php echo wp_kses_post( $total ); ?></span></p>
 					</div>
 				</div></div>
 			</figure>
 			<figure class="ecopart-pane" data-loc="order">
-				<figcaption><?php esc_html_e( 'Order email and invoice', 'ecopart' ); ?><em class="ecopart-lock"><?php esc_html_e( 'Always on, so every order keeps its record', 'ecopart' ); ?></em></figcaption>
+				<figcaption><?php esc_html_e( 'Order email and invoice', 'facilo-ecopart' ); ?><em class="ecopart-lock"><?php esc_html_e( 'Always on, so every order keeps its record', 'facilo-ecopart' ); ?></em></figcaption>
 				<div class="ecopart-mail">
-					<div class="ecopart-mh"><?php esc_html_e( 'Thank you for your order', 'ecopart' ); ?></div>
+					<div class="ecopart-mh"><?php esc_html_e( 'Thank you for your order', 'facilo-ecopart' ); ?></div>
 					<div class="ecopart-mb">
-						<p class="ecopart-on"><?php esc_html_e( 'Armchair × 1', 'ecopart' ); ?></p>
+						<p class="ecopart-on"><?php esc_html_e( 'Armchair × 1', 'facilo-ecopart' ); ?></p>
 						<p class="ecopart-item"><?php echo self::sample( 'order', 2.2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in fill(). ?></p>
-						<p class="ecopart-on"><?php esc_html_e( 'Lamp × 2', 'ecopart' ); ?></p>
+						<p class="ecopart-on"><?php esc_html_e( 'Lamp × 2', 'facilo-ecopart' ); ?></p>
 						<p class="ecopart-item"><?php echo self::sample( 'order', 0.3, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in fill(). ?></p>
 					</div>
 				</div>
@@ -619,21 +619,21 @@ class Ecopart_Admin {
 		?>
 		<div class="ecopart-stats">
 			<div class="ecopart-stat">
-				<b><?php echo esc_html( number_format_i18n( $st['with'] ) ); ?></b><span><?php echo esc_html( _n( 'product with a fee', 'products with a fee', $st['with'], 'ecopart' ) ); ?></span>
+				<b><?php echo esc_html( number_format_i18n( $st['with'] ) ); ?></b><span><?php echo esc_html( _n( 'product with a fee', 'products with a fee', $st['with'], 'facilo-ecopart' ) ); ?></span>
 				<?php
 				if ( $st['with'] ) :
 					?>
-					<a href="<?php echo esc_url( $has ); ?>"><?php esc_html_e( 'Show them', 'ecopart' ); ?></a><?php endif; ?>
+					<a href="<?php echo esc_url( $has ); ?>"><?php esc_html_e( 'Show them', 'facilo-ecopart' ); ?></a><?php endif; ?>
 			</div>
 			<div class="ecopart-stat">
-				<b><?php echo esc_html( number_format_i18n( $st['without'] ) ); ?></b><span><?php echo esc_html( _n( 'product without a fee', 'products without a fee', $st['without'], 'ecopart' ) ); ?></span>
+				<b><?php echo esc_html( number_format_i18n( $st['without'] ) ); ?></b><span><?php echo esc_html( _n( 'product without a fee', 'products without a fee', $st['without'], 'facilo-ecopart' ) ); ?></span>
 				<?php
 				if ( $st['without'] ) :
 					?>
-					<a href="<?php echo esc_url( $none ); ?>"><?php esc_html_e( 'Show them', 'ecopart' ); ?></a><?php endif; ?>
+					<a href="<?php echo esc_url( $none ); ?>"><?php esc_html_e( 'Show them', 'facilo-ecopart' ); ?></a><?php endif; ?>
 			</div>
 			<div class="ecopart-stat">
-				<b><?php echo esc_html( number_format_i18n( count( $st['types'] ) ) ); ?></b><span><?php echo esc_html( _n( 'fee type in use', 'fee types in use', count( $st['types'] ), 'ecopart' ) ); ?></span>
+				<b><?php echo esc_html( number_format_i18n( count( $st['types'] ) ) ); ?></b><span><?php echo esc_html( _n( 'fee type in use', 'fee types in use', count( $st['types'] ), 'facilo-ecopart' ) ); ?></span>
 				<?php if ( $st['types'] ) : ?>
 					<ul>
 						<?php foreach ( $st['types'] as $t => $n ) : ?>
@@ -645,13 +645,13 @@ class Ecopart_Admin {
 		</div>
 		<?php if ( ! $st['with'] ) : ?>
 			<div class="ecopart-empty">
-				<p><?php esc_html_e( "No amounts yet. Open a product and fill in Éco-participation, or import your supplier's file with Pro.", 'ecopart' ); ?></p>
-				<p><a class="button button-primary" href="<?php echo esc_url( $none ); ?>"><?php esc_html_e( 'Add my first amount', 'ecopart' ); ?></a> <a class="button" href="<?php echo esc_url( self::url( 'pro' ) ); ?>"><?php esc_html_e( 'See Pro', 'ecopart' ); ?></a></p>
+				<p><?php esc_html_e( "No amounts yet. Open a product and fill in Éco-participation, or import your supplier's file with Pro.", 'facilo-ecopart' ); ?></p>
+				<p><a class="button button-primary" href="<?php echo esc_url( $none ); ?>"><?php esc_html_e( 'Add my first amount', 'facilo-ecopart' ); ?></a> <a class="button" href="<?php echo esc_url( self::url( 'pro' ) ); ?>"><?php esc_html_e( 'See Pro', 'facilo-ecopart' ); ?></a></p>
 			</div>
 		<?php endif; ?>
 		<div class="ecopart-summary">
-			<h2><?php esc_html_e( 'What your shoppers see', 'ecopart' ); ?></h2>
-			<a href="<?php echo esc_url( self::url( 'display' ) ); ?>"><?php esc_html_e( 'Edit display', 'ecopart' ); ?></a>
+			<h2><?php esc_html_e( 'What your shoppers see', 'facilo-ecopart' ); ?></h2>
+			<a href="<?php echo esc_url( self::url( 'display' ) ); ?>"><?php esc_html_e( 'Edit display', 'facilo-ecopart' ); ?></a>
 		</div>
 		<?php
 		self::preview( $s, 'is-static' );
@@ -664,48 +664,48 @@ class Ecopart_Admin {
 	 */
 	public static function tab_display( $s ) {
 		$labels = array(
-			'line1'       => __( 'Under the price, first style', 'ecopart' ),
-			'line2'       => __( 'Under the price, second style', 'ecopart' ),
-			'cart1'       => __( 'Cart item, quantity 1', 'ecopart' ),
-			'cartn'       => __( 'Cart item, quantity over 1', 'ecopart' ),
-			'order'       => __( 'Order line (emails, invoices)', 'ecopart' ),
-			'coupon_note' => __( 'Coupon note', 'ecopart' ),
-			'why_label'   => __( '"?" link label', 'ecopart' ),
-			'why_text'    => __( 'Explanation text', 'ecopart' ),
-			'why_more'    => __( 'Explanation link text', 'ecopart' ),
+			'line1'       => __( 'Under the price, first style', 'facilo-ecopart' ),
+			'line2'       => __( 'Under the price, second style', 'facilo-ecopart' ),
+			'cart1'       => __( 'Cart item, quantity 1', 'facilo-ecopart' ),
+			'cartn'       => __( 'Cart item, quantity over 1', 'facilo-ecopart' ),
+			'order'       => __( 'Order line (emails, invoices)', 'facilo-ecopart' ),
+			'coupon_note' => __( 'Coupon note', 'facilo-ecopart' ),
+			'why_label'   => __( '"?" link label', 'facilo-ecopart' ),
+			'why_text'    => __( 'Explanation text', 'facilo-ecopart' ),
+			'why_more'    => __( 'Explanation link text', 'facilo-ecopart' ),
 		);
 		$def    = Ecopart_Fee::default_labels();
 		echo '<div class="ecopart-split">';
 		self::form_open( 'display' );
 		?>
 		<section class="ecopart-box">
-			<h2><?php esc_html_e( 'Look', 'ecopart' ); ?></h2>
+			<h2><?php esc_html_e( 'Look', 'facilo-ecopart' ); ?></h2>
 			<?php self::style_cards( $s ); ?>
 			<div class="ecopart-opts">
 				<?php
 				self::size_switch( $s );
-				self::toggle( 'why', ! empty( $s['why'] ), __( 'Show a ? link that explains the fee', 'ecopart' ) );
+				self::toggle( 'why', ! empty( $s['why'] ), __( 'Show a ? link that explains the fee', 'facilo-ecopart' ) );
 				?>
 			</div>
 			<p class="ecopart-field">
-				<label for="ecopart-why-link"><?php esc_html_e( 'Link in the explanation (optional)', 'ecopart' ); ?></label>
+				<label for="ecopart-why-link"><?php esc_html_e( 'Link in the explanation (optional)', 'facilo-ecopart' ); ?></label>
 				<input type="url" id="ecopart-why-link" name="why_link" class="regular-text" value="<?php echo esc_attr( $s['why_link'] ); ?>" placeholder="https://" />
 			</p>
 		</section>
 		<section class="ecopart-box">
-			<h2><?php esc_html_e( 'Where it shows', 'ecopart' ); ?></h2>
+			<h2><?php esc_html_e( 'Where it shows', 'facilo-ecopart' ); ?></h2>
 			<div class="ecopart-opts is-list"><?php self::locations( $s ); ?></div>
 		</section>
 		<section class="ecopart-box">
-			<h2><?php esc_html_e( 'Amounts and coupons', 'ecopart' ); ?></h2>
+			<h2><?php esc_html_e( 'Amounts and coupons', 'facilo-ecopart' ); ?></h2>
 			<fieldset class="ecopart-seg">
-				<legend><?php esc_html_e( 'Amounts are entered', 'ecopart' ); ?></legend>
-				<label><input type="radio" name="entry_mode" value="ht"<?php checked( $s['entry_mode'], 'ht' ); ?> /><span><?php esc_html_e( 'Without VAT (HT)', 'ecopart' ); ?></span></label>
-				<label><input type="radio" name="entry_mode" value="ttc"<?php checked( $s['entry_mode'], 'ttc' ); ?> /><span><?php esc_html_e( 'With VAT (TTC)', 'ecopart' ); ?></span></label>
+				<legend><?php esc_html_e( 'Amounts are entered', 'facilo-ecopart' ); ?></legend>
+				<label><input type="radio" name="entry_mode" value="ht"<?php checked( $s['entry_mode'], 'ht' ); ?> /><span><?php esc_html_e( 'Without VAT (HT)', 'facilo-ecopart' ); ?></span></label>
+				<label><input type="radio" name="entry_mode" value="ttc"<?php checked( $s['entry_mode'], 'ttc' ); ?> /><span><?php esc_html_e( 'With VAT (TTC)', 'facilo-ecopart' ); ?></span></label>
 			</fieldset>
-			<p class="description"><?php esc_html_e( 'Barèmes are HT. Enter HT and the plugin adds VAT at the product\'s rate.', 'ecopart' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Barèmes are HT. Enter HT and the plugin adds VAT at the product\'s rate.', 'facilo-ecopart' ); ?></p>
 			<p class="ecopart-field">
-				<label for="ecopart-default-type"><?php esc_html_e( 'Fee type for new products', 'ecopart' ); ?></label>
+				<label for="ecopart-default-type"><?php esc_html_e( 'Fee type for new products', 'facilo-ecopart' ); ?></label>
 				<select id="ecopart-default-type" name="default_type">
 					<?php foreach ( Ecopart_Fee::types() as $k => $l ) : ?>
 						<option value="<?php echo esc_attr( $k ); ?>"<?php selected( $s['default_type'], $k ); ?>><?php echo esc_html( $l ); ?></option>
@@ -713,12 +713,12 @@ class Ecopart_Admin {
 				</select>
 			</p>
 			<div class="ecopart-opts is-list">
-				<?php self::toggle( 'protect_coupons', ! empty( $s['protect_coupons'] ), __( 'Coupons never reduce the éco-participation', 'ecopart' ), __( 'On by default. The cart shows a short note when a coupon touches an item with a fee.', 'ecopart' ) ); ?>
+				<?php self::toggle( 'protect_coupons', ! empty( $s['protect_coupons'] ), __( 'Coupons never reduce the éco-participation', 'facilo-ecopart' ), __( 'On by default. The cart shows a short note when a coupon touches an item with a fee.', 'facilo-ecopart' ) ); ?>
 			</div>
 		</section>
 		<section class="ecopart-box">
-			<h2><?php esc_html_e( 'Shopper texts', 'ecopart' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'These are in French whatever your admin language. {fee}, {qty} and {total} are filled in for you. Empty a box to go back to the default.', 'ecopart' ); ?></p>
+			<h2><?php esc_html_e( 'Shopper texts', 'facilo-ecopart' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'These are in French whatever your admin language. {fee}, {qty} and {total} are filled in for you. Empty a box to go back to the default.', 'facilo-ecopart' ); ?></p>
 			<?php foreach ( $labels as $key => $l ) : ?>
 				<p class="ecopart-field">
 					<label for="ecopart-l-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $l ); ?></label>
@@ -731,14 +731,14 @@ class Ecopart_Admin {
 			<?php endforeach; ?>
 		</section>
 		<section class="ecopart-box">
-			<h2><?php esc_html_e( 'Uninstall', 'ecopart' ); ?></h2>
+			<h2><?php esc_html_e( 'Uninstall', 'facilo-ecopart' ); ?></h2>
 			<div class="ecopart-opts is-list">
-				<?php self::toggle( 'delete_data', ! empty( $s['delete_data'] ), __( 'Remove all data on uninstall', 'ecopart' ), __( 'Off by default: product amounts and the records on past orders stay, because orders are accounting records.', 'ecopart' ) ); ?>
+				<?php self::toggle( 'delete_data', ! empty( $s['delete_data'] ), __( 'Remove all data on uninstall', 'facilo-ecopart' ), __( 'Off by default: product amounts and the records on past orders stay, because orders are accounting records.', 'facilo-ecopart' ) ); ?>
 			</div>
 		</section>
 		<p class="submit">
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'ecopart' ); ?></button>
-			<a class="button-link ecopart-rerun" href="<?php echo esc_url( self::url( '', array( 'wizard' => 1 ) ) ); ?>"><?php esc_html_e( 'Run the setup again', 'ecopart' ); ?></a>
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'facilo-ecopart' ); ?></button>
+			<a class="button-link ecopart-rerun" href="<?php echo esc_url( self::url( '', array( 'wizard' => 1 ) ) ); ?>"><?php esc_html_e( 'Run the setup again', 'facilo-ecopart' ); ?></a>
 		</p>
 		</form>
 		<div class="ecopart-side">
@@ -760,12 +760,12 @@ class Ecopart_Admin {
 		?>
 		<div class="ecopart-help">
 			<section class="ecopart-box">
-				<h2><?php esc_html_e( 'What the plugin does', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'It shows the amounts you enter: under the price, in the cart and checkout, and on orders, emails and invoices. It doesn\'t decide the amounts. Enter product prices that already include the éco-participation, as in shops.', 'ecopart' ); ?></p>
+				<h2><?php esc_html_e( 'What the plugin does', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'It shows the amounts you enter: under the price, in the cart and checkout, and on orders, emails and invoices. It doesn\'t decide the amounts. Enter product prices that already include the éco-participation, as in shops.', 'facilo-ecopart' ); ?></p>
 			</section>
 			<section class="ecopart-box">
-				<h2><?php esc_html_e( 'Where amounts come from', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'Your supplier\'s invoice or file shows the amount for each product. If you import products yourself, use your éco-organisme\'s barème:', 'ecopart' ); ?></p>
+				<h2><?php esc_html_e( 'Where amounts come from', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'Your supplier\'s invoice or file shows the amount for each product. If you import products yourself, use your éco-organisme\'s barème:', 'facilo-ecopart' ); ?></p>
 				<ul class="ecopart-links">
 					<?php foreach ( $links as $url => $name ) : ?>
 						<li><a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $name ); ?></a></li>
@@ -773,16 +773,16 @@ class Ecopart_Admin {
 				</ul>
 			</section>
 			<section class="ecopart-box">
-				<h2><?php esc_html_e( 'HT or TTC', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'Barèmes are HT. Enter HT and the plugin adds VAT at the product\'s rate. If you prefer to enter amounts with VAT, change it in Display.', 'ecopart' ); ?></p>
+				<h2><?php esc_html_e( 'HT or TTC', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'Barèmes are HT. Enter HT and the plugin adds VAT at the product\'s rate. If you prefer to enter amounts with VAT, change it in Display.', 'facilo-ecopart' ); ?></p>
 			</section>
 			<section class="ecopart-box">
-				<h2><?php esc_html_e( 'Coupons', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'The éco-participation is passed on in full, so a discount can\'t reduce it. With this setting on, coupons only reduce the rest of the price, and the cart says so in one short line.', 'ecopart' ); ?></p>
+				<h2><?php esc_html_e( 'Coupons', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'The éco-participation is passed on in full, so a discount can\'t reduce it. With this setting on, coupons only reduce the rest of the price, and the cart says so in one short line.', 'facilo-ecopart' ); ?></p>
 			</section>
 			<section class="ecopart-box">
-				<h2><?php esc_html_e( 'What this plugin isn\'t', 'ecopart' ); ?></h2>
-				<p><?php esc_html_e( 'Ecopart is a display tool, not legal advice. Check the rules for your products with your éco-organisme or adviser.', 'ecopart' ); ?></p>
+				<h2><?php esc_html_e( 'What this plugin isn\'t', 'facilo-ecopart' ); ?></h2>
+				<p><?php esc_html_e( 'Ecopart is a display tool, not legal advice. Check the rules for your products with your éco-organisme or adviser.', 'facilo-ecopart' ); ?></p>
 			</section>
 		</div>
 		<?php
@@ -793,22 +793,22 @@ class Ecopart_Admin {
 	 */
 	public static function tab_pro() {
 		$bullets = array(
-			__( 'Import your supplier\'s file and every matching product updates, with an undo button.', 'ecopart' ),
-			__( 'Set amounts by category or weight, once.', 'ecopart' ),
-			__( 'Show the total éco-participation on invoices and emails.', 'ecopart' ),
-			__( 'Offer free take-back at checkout.', 'ecopart' ),
-			__( 'See what you sold by fee type.', 'ecopart' ),
+			__( 'Import your supplier\'s file and every matching product updates, with an undo button.', 'facilo-ecopart' ),
+			__( 'Set amounts by category or weight, once.', 'facilo-ecopart' ),
+			__( 'Show the total éco-participation on invoices and emails.', 'facilo-ecopart' ),
+			__( 'Offer free take-back at checkout.', 'facilo-ecopart' ),
+			__( 'See what you sold by fee type.', 'facilo-ecopart' ),
 		);
 		?>
 		<section class="ecopart-pro">
-			<h2><?php esc_html_e( 'Update hundreds of amounts in a minute', 'ecopart' ); ?></h2>
+			<h2><?php esc_html_e( 'Update hundreds of amounts in a minute', 'facilo-ecopart' ); ?></h2>
 			<ul>
 				<?php foreach ( $bullets as $b ) : ?>
 					<li><?php echo esc_html( $b ); ?></li>
 				<?php endforeach; ?>
 			</ul>
-			<p class="ecopart-price-line"><?php esc_html_e( 'EUR 49 a year for one store · EUR 129 a year for up to 10 stores', 'ecopart' ); ?></p>
-			<p><a class="button button-primary button-hero" href="<?php echo esc_url( ECOPART_PRO_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'ecopart' ); ?></a></p>
+			<p class="ecopart-price-line"><?php esc_html_e( 'EUR 49 a year for one store · EUR 129 a year for up to 10 stores', 'facilo-ecopart' ); ?></p>
+			<p><a class="button button-primary button-hero" href="<?php echo esc_url( ECOPART_PRO_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'facilo-ecopart' ); ?></a></p>
 		</section>
 		<?php
 	}

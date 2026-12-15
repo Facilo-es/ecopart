@@ -103,9 +103,9 @@ class Ecopart_Fee {
 	 */
 	public static function types() {
 		return array(
-			'eee'       => __( 'Electrical and electronic equipment (DEEE)', 'ecopart' ),
-			'furniture' => __( 'Furniture (ameublement)', 'ecopart' ),
-			'other'     => __( 'Other', 'ecopart' ),
+			'eee'       => __( 'Electrical and electronic equipment (DEEE)', 'facilo-ecopart' ),
+			'furniture' => __( 'Furniture (ameublement)', 'facilo-ecopart' ),
+			'other'     => __( 'Other', 'facilo-ecopart' ),
 		);
 	}
 

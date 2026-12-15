@@ -1,4 +1,4 @@
-# Ecopart – Éco-participation pour WooCommerce
+# Facilo Ecopart for WooCommerce – Éco-participation pour WooCommerce
 
 **Plus d'infos :** https://facilo.es/proyectos/ecopart/
 
@@ -40,6 +40,8 @@ Gratuit, sans essai et sans limite. Ecopart n'envoie rien vers l'extérieur : vo
 1. Téléchargez **[ecopart.zip](https://github.com/Facilo-es/ecopart/releases/latest/download/ecopart.zip)** (dernière version).
 2. Dans WordPress, allez dans **Extensions → Ajouter → Téléverser une extension**, choisissez le zip et activez-le.
 3. Ouvrez **WooCommerce → Éco-participation** et suivez l'assistant.
+
+**Mises à jour :** chaque nouvelle version est publiée dans les [Releases](https://github.com/Facilo-es/ecopart/releases) de ce dépôt : téléchargez le zip et téléversez-le comme la première fois. Si vous avez installé la 1.0.0 depuis ici, son dossier s'appelait `ecopart` ; le nouveau s'appelle `facilo-ecopart` : désactivez l'ancienne, activez la nouvelle, puis supprimez l'ancienne. Vos réglages et vos montants restent en place. Ecopart Pro fonctionne avec les deux.
 
 ## Ecopart Pro : des centaines de montants à jour en une minute
 

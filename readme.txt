@@ -1,4 +1,4 @@
-=== Ecopart – Éco-participation for WooCommerce ===
+=== Facilo Ecopart for WooCommerce ===
 Contributors: facilo
 Tags: eco-participation, ecotaxe, deee, france, woocommerce
 Requires at least: 6.5
